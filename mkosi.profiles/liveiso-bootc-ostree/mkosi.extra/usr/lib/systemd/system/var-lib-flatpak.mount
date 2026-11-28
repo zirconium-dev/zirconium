@@ -1,0 +1,11 @@
+[Unit]
+Description=tmpfs so only flatpaks are transferred to the installed system
+Conflicts=umount.target
+
+[Mount]
+Type=overlay
+What=overlay
+Where=/var/lib/flatpak
+Options=lowerdir=/var/lib/flatpak,upperdir=/run/overlay/flatpak,workdir=/run/overlay/flatpak.work
+[Install]
+WantedBy=local-fs.target

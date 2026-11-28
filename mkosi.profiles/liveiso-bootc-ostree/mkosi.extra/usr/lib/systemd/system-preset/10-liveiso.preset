@@ -4,4 +4,5 @@ disable systemd-firstboot.service
 enable livesys-late.service
 enable livesys.service
 enable var-tmp.mount
+enable var-lib-flatpak.mount
 enable greetd.service

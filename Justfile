@@ -29,15 +29,15 @@ build-ostree:
 build-sysupdate:
     mkosi -B --debug-shell --profile=base,base-desktop,sysupdate,brew,base
 
-build-iso $iso_name=image_name:
-    {{ just }} build-iso-chroot
+build-iso $iso_name=image_name $EMBEDDED_IMAGE="ghcr.io/zirconium-dev/zirconium:latest":
+    {{ just }} build-iso-chroot $EMBEDDED_IMAGE
     {{ just }} pack-iso-chroot $iso_name
 
 iterate-iso: build-iso
 
-build-iso-chroot:
+build-iso-chroot $EMBEDDED_IMAGE=image:
     #!/usr/bin/env bash
-    mkosi -B --debug-shell --profile=liveiso-bootc-ostree,base,base-desktop
+    mkosi -B -E "LIVEISO_TARGET_IMAGE=${EMBEDDED_IMAGE}" --debug-shell --profile=liveiso-bootc-ostree,base,base-desktop
 
 pack-iso-chroot $iso_name=image_name $IMAGE_NAME=image_name:
     #!/usr/bin/env bash
@@ -111,4 +111,4 @@ rechunk $image_name=image:
 
 clean:
     mkosi clean
-    sudo rm -r mkosi.tools/ mkosi.cache/
+    sudo rm -rf mkosi.tools/ mkosi.cache/ mkosi.output/ out/ work

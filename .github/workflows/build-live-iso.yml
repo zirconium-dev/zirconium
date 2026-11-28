@@ -51,8 +51,7 @@ jobs:
           TARGET_IMAGE: ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}${{ matrix.flavor }}:latest
           PLATFORM: ${{ matrix.platform }}
         run: |
-          sudo "$(which just)" build-iso "${IMAGE_NAME}${FLAVOR}-${PLATFORM}" # FIXME: Refactor so that we can have granular control over everything in CI
-          # FIXME: Make this renameable so we get pretty ISO names like zirconium-blah-live
+          sudo "$(which just)" build-iso "${IMAGE_NAME}${FLAVOR}-${PLATFORM}" "${TARGET_IMAGE}"
           echo "output-directory=$(realpath ./out)" >> $GITHUB_OUTPUT
 
       - name: Upload Artifact

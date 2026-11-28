@@ -1,0 +1,17 @@
+[Unit]
+# Niri just doesn't support /etc/xdg/autostart for now
+# FIXME: report that upstream?
+Description=Autostart for liveinst
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStartPre=test "$USER" == "liveuser"
+ExecStartPre=sh -c 'while ! ps aux | grep niri | grep -v niri-session | grep -v grep -q ; do sleep 1 ; done'
+# FIXME: please find a better solution. it doesnt work on early niri-session
+ExecStartPre=sleep 10
+ExecStart=liveinst
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

@@ -3,6 +3,18 @@
 set -xeuo pipefail
 
 mkdir -p "${SRCDIR}/cache"
-pushd "${SRCDIR}/cache"
-skopeo copy docker://ghcr.io/zirconium-dev/zirconium:latest "oci://${SRCDIR}/cache/zirconium-oci"
-popd
+
+if [ ! -e "${SRCDIR}/cache/zirconium-oci" ] ; then
+  if [ "${LIVEISO_TARGET_IMAGE}" == "" ] ; then
+    printf "%s" "The live ISO image to be fed to the operating system must be specified via an environment variable. " >&2
+    exit 1
+  fi
+  skopeo copy "docker://${LIVEISO_TARGET_IMAGE}" "oci://${SRCDIR}/cache/zirconium-oci"
+fi
+
+if [ ! -e "${SRCDIR}/cache/flatpak" ] ; then
+  flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  cat "${SRCDIR}/mkosi.extra/usr/share/flatpak/preinstall.d"/* | grep -Fe "Flatpak Preinstall" | sed 's/.*Flatpak Preinstall//' | tr -d ']' | xargs flatpak install -y --system
+  mkdir -p "${SRCDIR}/cache/flatpak"
+  cp -r /var/lib/flatpak "${SRCDIR}/cache/"
+fi

@@ -4,6 +4,7 @@ set -xeuo pipefail
 
 mkdir -p /usr/lib/zirconium/install
 cp -r "${SRCDIR}/cache/zirconium-oci" /usr/lib/zirconium/install/
+cp -r "${SRCDIR}/cache/flatpak" /var/lib/
 systemd-firstboot --timezone UTC
 sed -i '/\/etc\/greetd/d' /usr/lib/tmpfiles.d/99-zirconium-factory.conf
 systemctl mask systemd-firstboot
@@ -11,6 +12,12 @@ systemctl mask systemd-firstboot
 rm /usr/share/cockpit/branding/fedora/logo.png
 cp -f /usr/share/pixmaps/system-logo-white.png /usr/share/cockpit/branding/fedora/logo.png
 cp /usr/share/applications/liveinst.desktop /etc/xdg/autostart/
+
+if [ "${LIVEISO_TARGET_IMAGE}" == "" ] ; then
+  printf "%s" "The live ISO image to be fed to the operating system must be specified via an environment variable. " >&2
+  exit 1
+fi
+envsubst '${LIVEISO_TARGET_IMAGE}' < /usr/share/anaconda/interactive-defaults.ks.tmpl > /usr/share/anaconda/interactive-defaults.ks
 
 sed -i 's/ANACONDA_PRODUCTVERSION=.*/ANACONDA_PRODUCTVERSION=""/' /usr/{,s}bin/liveinst || true
 
