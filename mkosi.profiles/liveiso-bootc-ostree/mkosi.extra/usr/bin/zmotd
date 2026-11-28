@@ -1,5 +1,16 @@
 #!/usr/bin/env bash
+if test ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/zirconium/no-show-user-motd" ; then
+  reset=$'\e[0m'
+  slight_red=$'\e[48;2;48;48;48m\e[38;2;245;86;71m'
+  header=$'\e[1;38;5;228m\e[48;5;63m'
+  cat <<EOF
 
-cat /usr/share/zirconium/glorp.txt
-echo ""
-echo "Run liveinst to run the installer."
+  ${header} Welcome to Zirconium! ${reset}
+
+     Command                        │ Description
+  ───────────────────────────────────┼────────────────────────────────────
+    ${slight_red} zjust toggle-user-motd ${reset}         │ Toggle this banner on/off
+    ${slight_red} liveinst ${reset}                       │ Run the installer
+
+EOF
+fi
