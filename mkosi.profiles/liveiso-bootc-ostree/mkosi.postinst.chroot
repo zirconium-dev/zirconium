@@ -10,6 +10,7 @@ systemctl mask systemd-firstboot
 
 rm /usr/share/cockpit/branding/fedora/logo.png
 cp -f /usr/share/pixmaps/system-logo-white.png /usr/share/cockpit/branding/fedora/logo.png
+cp /usr/share/applications/liveinst.desktop /etc/xdg/autostart/
 
 sed -i 's/ANACONDA_PRODUCTVERSION=.*/ANACONDA_PRODUCTVERSION=""/' /usr/{,s}bin/liveinst || true
 
