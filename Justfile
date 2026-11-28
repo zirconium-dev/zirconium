@@ -1,11 +1,12 @@
 image := env("IMAGE_FULL", "localhost/zirconium:latest")
 image_name := "zirconium"
 filesystem := env("BUILD_FILESYSTEM", "btrfs")
+just := just_executable()
 
 iterate-sysupdate $IMAGE_NAME=image_name:
     #!/usr/bin/env bash
     set -xeuo pipefail
-    just build-sysupdate
+    {{ just }} build-sysupdate
     LATEST_IMAGE="$(find mkosi.output -iname "${IMAGE_NAME^}_*_$(uname -m | tr '_' '-' | sed 's/aarch/arm/').raw" | tail -n-1)"
     qemu-img resize "${LATEST_IMAGE}" +40G
     vmbuddy -f "${LATEST_IMAGE}"
@@ -13,11 +14,11 @@ iterate-sysupdate $IMAGE_NAME=image_name:
 iterate-bootc:
     #!/usr/bin/env bash
     set -xeuo pipefail
-    just build
-    sudo just load
-    sudo just lint
-    sudo just rechunk
-    sudo env BUILD_BASE_DIR=/tmp just disk-image
+    {{ just }} build
+    sudo {{ just }} load
+    sudo {{ just }} lint
+    sudo {{ just }} rechunk
+    sudo env BUILD_BASE_DIR=/tmp {{ just }} disk-image
     vmbuddy -f /tmp/bootable.img
 
 build: build-ostree
@@ -29,8 +30,8 @@ build-sysupdate:
     mkosi -B --debug-shell --profile=base,base-desktop,sysupdate,brew,base
 
 build-iso $iso_name=image_name:
-    just build-iso-chroot
-    just pack-iso-chroot $iso_name
+    {{ just }} build-iso-chroot
+    {{ just }} pack-iso-chroot $iso_name
 
 iterate-iso: build-iso
 
@@ -83,7 +84,7 @@ disk-image $filesystem=filesystem:
     if [ ! -e "${BUILD_BASE_DIR:-.}/bootable.img" ] ; then
         fallocate -l 20G "${BUILD_BASE_DIR:-.}/bootable.img"
     fi
-    just bootc install to-disk --generic-image --bootloader grub --via-loopback /data/bootable.img --filesystem "${filesystem}" --wipe
+    {{ just }} bootc install to-disk --generic-image --bootloader grub --via-loopback /data/bootable.img --filesystem "${filesystem}" --wipe
 
 rechunk $image_name=image:
     #!/usr/bin/env bash
