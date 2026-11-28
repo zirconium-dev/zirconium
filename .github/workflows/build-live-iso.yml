@@ -10,6 +10,9 @@ on:
     paths:
       - 'mkosi.profiles/liveiso-bootc-ostree/**'
 
+env:
+  IMAGE_NAME: zirconium
+
 jobs:
   build_release:
     name: Build and release live ISO
@@ -43,10 +46,12 @@ jobs:
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3
 
       - name: Build ISO
+        id: build-iso
         env:
           TARGET_IMAGE: ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}${{ matrix.flavor }}:latest
+          PLATFORM: ${{ matrix.platform }}
         run: |
-          sudo "$(which just)" build-iso # FIXME: Refactor so that we can have granuar control over everything in CI
+          sudo "$(which just)" build-iso "${IMAGE_NAME}${FLAVOR}-${PLATFORM}" # FIXME: Refactor so that we can have granular control over everything in CI
           # FIXME: Make this renameable so we get pretty ISO names like zirconium-blah-live
           echo "output-directory=$(realpath ./out)" >> $GITHUB_OUTPUT
 
