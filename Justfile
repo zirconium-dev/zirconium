@@ -58,6 +58,7 @@ pack-iso-chroot $iso_name=image_name $IMAGE_NAME=image_name:
      -e LONICERA_OUTPUT_NAME="${IMAGE_NAME}" \
      fedora:latest \
      sh -c 'dnf install -y erofs-utils dosfstools squashfs-tools mtools xorriso && /lonicera/lonicera /input /out'
+    (cd "${TARGET_WORKING_DIR}/out" && sha256sum "${iso_name}.iso" | tee "${iso_name}.iso-CHECKSUM")
 
 lint:
     podman run --rm -it --entrypoint=bootc {{ image }} container lint
