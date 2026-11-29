@@ -9,3 +9,19 @@ IsRuntime=false
 [Flatpak Preinstall com.danklinux.dankcalendar]
 Branch=stable
 IsRuntime=false
+
+[Flatpak Preinstall org.fcitx.Fcitx5.Addon.Mozc]
+Branch=stable
+IsRuntime=false
+
+[Flatpak Preinstall org.fcitx.Fcitx5.Addon.ChineseAddons]
+Branch=stable
+IsRuntime=false
+
+[Flatpak Preinstall org.fcitx.Fcitx5.Addon.Rime]
+Branch=stable
+IsRuntime=false
+
+[Flatpak Preinstall org.fcitx.Fcitx5]
+Branch=stable
+IsRuntime=false
