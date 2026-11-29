@@ -15,6 +15,9 @@ fi
 if [ ! -e "${SRCDIR}/cache/flatpak" ] ; then
   flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
   cat "${SRCDIR}/mkosi.extra/usr/share/flatpak/preinstall.d"/* | grep -Fe "Flatpak Preinstall" | sed 's/.*Flatpak Preinstall//' | tr -d ']' | xargs flatpak install -y --system
+  if [ "${LIVEISO_TARGET_IMAGE}" =~ "jackrabbit" ] ; then
+    cat "${SRCDIR}/mkosi.profiles/jackrabbit/mkosi.extra/usr/share/flatpak/preinstall.d"/* | grep -Fe "Flatpak Preinstall" | sed 's/.*Flatpak Preinstall//' | tr -d ']' | xargs flatpak install -y --system
+  fi
   mkdir -p "${SRCDIR}/cache/flatpak"
   cp -r /var/lib/flatpak "${SRCDIR}/cache/"
 fi
