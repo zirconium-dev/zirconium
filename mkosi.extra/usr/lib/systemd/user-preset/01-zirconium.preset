@@ -2,7 +2,6 @@ enable chezmoi-init.service
 enable chezmoi-update.timer
 enable danksearch.service
 enable dms.service
-enable fcitx5.service
 enable foot-server.service
 enable foot-server.socket
 enable gcr-ssh-agent.service
