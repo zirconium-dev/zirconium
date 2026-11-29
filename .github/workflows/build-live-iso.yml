@@ -50,6 +50,7 @@ jobs:
         env:
           TARGET_IMAGE: ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}${{ matrix.flavor }}:latest
           PLATFORM: ${{ matrix.platform }}
+          FLAVOR: ${{ matrix.flavor }}
         run: |
           sudo "$(which just)" build-iso "${IMAGE_NAME}${FLAVOR}-${PLATFORM}" "${TARGET_IMAGE}"
           echo "output-directory=$(realpath ./out)" >> $GITHUB_OUTPUT
