@@ -25,7 +25,12 @@ jobs:
       fail-fast: false
       matrix:
         platform: ["amd64", "arm64"]
-        flavor: ["", "-nvidia", "-jackrabbit", "-jackrabbit-nvidia"]
+        flavor: ["", "-nvidia"]
+        include:
+        - platform: "amd64"
+          flavor: "-jackrabbit"
+        - platform: "amd64"
+          flavor: "-jackrabbit-nvidia"
     runs-on: ${{ matrix.platform == 'amd64' && 'ubuntu-26.04' || 'ubuntu-26.04-arm' }}
 
     steps:
