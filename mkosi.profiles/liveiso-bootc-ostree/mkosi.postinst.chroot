@@ -9,8 +9,7 @@ systemd-firstboot --timezone UTC
 sed -i '/\/etc\/greetd/d' /usr/lib/tmpfiles.d/99-zirconium-factory.conf
 systemctl mask systemd-firstboot
 
-rm /usr/share/cockpit/branding/fedora/logo.png
-cp -f /usr/share/pixmaps/system-logo-white.png /usr/share/cockpit/branding/fedora/logo.png
+cp /usr/share/pixmaps/zirconium.svg /usr/share/cockpit/branding/fedora/logo.svg
 cp /usr/share/applications/liveinst.desktop /etc/xdg/autostart/
 
 if [ "${LIVEISO_TARGET_IMAGE}" == "" ] ; then

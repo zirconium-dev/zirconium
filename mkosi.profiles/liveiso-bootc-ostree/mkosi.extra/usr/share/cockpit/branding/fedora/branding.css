@@ -6,17 +6,19 @@
 #badge {
     inline-size: 225px;
     block-size: 80px;
-    background-image: url("logo.png");
+    background-image: url("logo.svg");
     background-size: contain;
     background-repeat: no-repeat;
 }
 
 .anaconda {
     /* Brand palette */
-    --brand-default-light: #6c4794;
-    --brand-default: #4172be;
-    --brand-default-dark: #6c4794;
+    --brand-default-light: #6993ff;
+    --brand-default: #e9adff;
+    --brand-default-dark: #6993ff;
     .logo {
-        background-image: url("logo.png");
+        background-image: url("logo.svg");
+        filter: unset;
+        mix-blend-mode: unset;
     }
 }
