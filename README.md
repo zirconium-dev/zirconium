@@ -6,7 +6,7 @@
 
 ## What is Zirconium?
 
-Zirconium is an opinionated Fedora Bootc image that makes use of Niri and DMS to create a usable out of the box TWM experience.
+Zirconium is an opinionated Fedora Bootc image that makes use of Niri and Dux Shell to create a usable out of the box TWM experience.
 
 Zirconium is built primarily for container-focused development and day-to-day usage, however gaming is still more than possible. For a fully gaming-focused experience, use Bazzite.
 
@@ -16,11 +16,7 @@ Zirconium is built primarily for container-focused development and day-to-day us
 
 ### ISOs
 
-> [!NOTE]
->
-> Zirconium Jackrabbit, a gaming focused variant, currently doesn't have ISOs ready to use.
->
-> Those who wants to use it are encouraged to install Zirconium and [rebase to Jackrabbit manually](#zirconium-jackrabbit).
+#### Zirconium
 
 The best way to install Zirconium is to download our ISOs! Pick your flavor:
 
@@ -30,6 +26,13 @@ The best way to install Zirconium is to download our ISOs! Pick your flavor:
 - ARM64
   - **[AMD/Intel GPUs](https://isos.zirconium.gay/zirconium-isos/zirconium-arm64.iso)** ([Checksum](https://isos.zirconium.gay/zirconium-isos/zirconium-arm64.iso-CHECKSUM))
   - **[NVIDIA GPUs (GTX 16xx and RTX series)](https://isos.zirconium.gay/zirconium-isos/zirconium-nvidia-arm64.iso)** ([Checksum](https://isos.zirconium.gay/zirconium-isos/zirconium-nvidia-arm64.iso-CHECKSUM))
+
+#### Zirconium Jackrabbit
+
+Prefer to have Steam pre-installed? Try Zirconium Jackrabbit, our gaming focused variant, which also includes Waydroid, Sunshine, Gamescope and umu-launcher, with an option to boot into Steam Big Picture (also known as Steam Gaming Mode)! Pick your flavor:
+
+- **[AMD/Intel GPUs](https://isos.zirconium.gay/zirconium-isos/zirconium-jackrabbit-amd64.iso)** ([Checksum](https://isos.zirconium.gay/zirconium-isos/zirconium-jackrabbit-amd64.iso-CHECKSUM))
+- **[NVIDIA GPUs (GTX 16xx and RTX series)](https://isos.zirconium.gay/zirconium-isos/zirconium-jackrabbit-nvidia-amd64.iso)** ([Checksum](https://isos.zirconium.gay/zirconium-isos/zirconium-jackrabbit-nvidia-amd64.iso-CHECKSUM))
 
 ### Manual rebase
 
@@ -67,7 +70,7 @@ sudo bootc switch ghcr.io/zirconium-dev/zirconium-jackrabbit-nvidia:latest
 
 Currently the Nvidia kernel module and OGC kernel used in Jackrabbit are not being signed so there is no way of using Secure Boot on the Nvidia and Jackrabbit images. ([related issue](https://github.com/zirconium-dev/zirconium/issues/108))
 
-## Can I still customize Niri and/or DMS?
+## Can I still customize Niri and/or Dux Shell?
 
 Yes! Put your Niri customizations in `~/.config/niri/local.kdl` (for your user) or `/etc/niri/local.kdl` (for system-wide customizations).
 
