@@ -45,7 +45,7 @@ jobs:
           submodules: true
 
       - name: Install mkosi
-        uses: systemd/mkosi@38f0430101a3884733596d0c012477198457bc02 # main
+        uses: systemd/mkosi@c1253d117691ed089b986adabb209c4830b631b7 # main
 
       - name: Install just
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3
