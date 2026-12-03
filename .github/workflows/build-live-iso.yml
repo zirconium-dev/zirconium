@@ -20,7 +20,7 @@ jobs:
       contents: read
       packages: read
       id-token: write
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
