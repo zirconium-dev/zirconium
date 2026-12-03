@@ -14,14 +14,6 @@ just --completions fish | sed -E 's/([\(_" ])just/\1zjust/g' > /usr/share/fish/v
 
 fc-cache --force --really-force --system-only --verbose # recreate font-cache to pick up the added fonts
 
-# HACK for https://github.com/ublue-os/aurora/issues/3269
-# fixes from https://github.com/89luca89/distrobox/pull/2086 and https://github.com/89luca89/distrobox/pull/2256
-# remove once there is a fixed release (1.8.2.6)
-if [[ "$(rpm -q --qf '%{version}' distrobox)" = "1.8.2.5" ]]; then
-    sed -i 's/:ro\${rslave}/:ro,rslave/' /usr/bin/distrobox-create
-    sed -i 's#${container_manager} info 2> /dev/null | grep -q runc#${container_manager} info --format "{{.Host.OCIRuntime.Name}}" 2> /dev/null | grep -q runc#' /usr/bin/distrobox-create
-fi
-
 # These files NEED to be on the image.
 grep -F -e "Comment=Central repository of Flatpak applications" /usr/share/flatpak/remotes.d/flathub.flatpakrepo
 stat /usr/share/flatpak/remotes.d/flathub.flatpakrepo
