@@ -68,7 +68,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
-    timeout-minutes: 60
+    timeout-minutes: 120
     needs: generate_matrix
     strategy:
       fail-fast: false
