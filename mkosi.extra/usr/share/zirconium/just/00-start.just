@@ -214,3 +214,6 @@ generate-bug-report:
     EOF
 
     gzip -9c $REPORT_DATA | base64 | fpaste -t "zirconium report $(date +%Y%m%d%H%M%S)" --private=1
+
+_update-pronouns:
+    gum input --placeholder="Input your pronouns" > "${ZIRCONIUM_CONFIG_DIR:-"${XDG_CONFIG_DIR:-"${HOME}/.config/zirconium"}"}/pronouns"

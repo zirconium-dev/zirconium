@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+if [ ! -e "${ZIRCONIUM_CONFIG_DIR:-"${XDG_CONFIG_DIR:-"${HOME}/.config/zirconium"}"}/pronouns" ] ; then
+  zjust _update-pronouns
+fi
+
 if [ "$(( RANDOM % 67 ))" -eq 0 ]; then
   exec hyfetch --ascii-file=/usr/share/zirconium/legally-distinct.txt "${@}"
 else
