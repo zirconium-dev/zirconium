@@ -16,6 +16,12 @@
                 "host": "magenta"
             }
         },
+        {
+            "type": "command",
+            "key": " 󰈻",
+            "text": "cat ${HOME}/.config/zirconium/pronouns",
+            "shell": "/bin/bash"
+        },
         "break",
         {
             "type": "os",
