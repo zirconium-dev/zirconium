@@ -27,7 +27,11 @@ build-ostree:
     mkosi -B --debug-shell --profile=base,base-desktop,bootc-ostree,brew,zirconium-bootc-ostree
 
 build-sysupdate:
-    mkosi -B --debug-shell --profile=base,base-desktop,sysupdate,brew,base
+    mkosi -B --debug-shell --profile=base,base-desktop,sysupdate,brew
+
+vm-sysupdate:
+    dd if=/dev/zero of=$(find "./mkosi.output" -maxdepth 1 -iname "{{ image_name }}*x86-64.raw") bs=1G count=0 seek=50
+    vmbuddy $(find "./mkosi.output" -maxdepth 1 -iname "{{ image_name }}*x86-64.raw")
 
 build-iso $iso_name=image_name $EMBEDDED_IMAGE="ghcr.io/zirconium-dev/zirconium:latest":
     {{ just }} build-iso-chroot $EMBEDDED_IMAGE
