@@ -1,0 +1,3 @@
+%post --erroronfail --nochroot
+sed -i 's|container-image-reference=.*|container-image-reference=ostree-image-signed:docker://${LIVEISO_TARGET_IMAGE}|' /mnt/sysimage/ostree/deploy/default/deploy/*.origin
+%end

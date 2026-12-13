@@ -16,9 +16,12 @@ if [ "${LIVEISO_TARGET_IMAGE}" == "" ] ; then
   printf "%s" "The live ISO image to be fed to the operating system must be specified via an environment variable. " >&2
   exit 1
 fi
-envsubst '${LIVEISO_TARGET_IMAGE}' < /usr/share/anaconda/interactive-defaults.ks.tmpl > /usr/share/anaconda/interactive-defaults.ks
+envsubst '${LIVEISO_TARGET_IMAGE}' < /usr/share/anaconda/post-scripts/install-configure-upgrade.ks.tmpl > /usr/share/anaconda/post-scripts/install-configure-upgrade.ks
 
 sed -i 's/ANACONDA_PRODUCTVERSION=.*/ANACONDA_PRODUCTVERSION=""/' /usr/{,s}bin/liveinst || true
+
+# firefox is not used by anaconda but we can't simply uninstall it as it will remove anaconda as well
+rm -f /usr/share/applications/org.mozilla.firefox.desktop
 
 KERNEL_PATH="$(find /usr/lib/modules -maxdepth 1 -type d | grep -v ".*.img" | tail -n 1)"
 dracut -v --force --force-add "dmsquash-live dmsquash-live-autooverlay" "${KERNEL_PATH}/initramfs.img" --kver "$(basename "${KERNEL_PATH}")"
