@@ -6,4 +6,4 @@
 	url = https://github.com/zirconium-dev/zdots.git
 [submodule "lonicera"]
 	path = lonicera
-	url = git@github.com:tulilirockz/lonicera
+	url = https://github.com/triandrus/lonicera.git
