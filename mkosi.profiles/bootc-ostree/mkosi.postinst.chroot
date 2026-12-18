@@ -36,6 +36,10 @@ if test '!' -f /usr/lib/systemd/system/local-fs.target.wants/tmp.mount; then
   ln -sf ../tmp.mount /usr/lib/systemd/system/local-fs.target.wants
 fi
 
+# https://forge.fedoraproject.org/atomic/tracker/issues/145
+mkdir -p /usr/lib/systemd/system/sysinit.target.wants
+ln -s ../atomic-update-ca-trust.service /usr/lib/systemd/system/sysinit.target.wants/atomic-update-ca-trust.service
+
 # See https://github.com/containers/bootc/issues/358
 # basically systemd-tmpfiles doesn't follow symlinks; ordinarily our
 # tmpfiles.d unit for `/var/roothome` is fine, but this actually doesn't
