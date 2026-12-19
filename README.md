@@ -36,7 +36,7 @@ Prefer to have Steam pre-installed? Try Zirconium Jackrabbit, our gaming focused
 
 ### Manual rebase
 
-Alternatively, you can install Zirconium by doing a rebase from an existing Fedora Atomic install. We recommend [Bluefin](https://projectbluefin.io/), but it doesn't really matter.
+Alternatively, you can install Zirconium by doing a rebase from an existing Fedora Atomic install. We recommend [Fedora Silverblue](https://fedoraproject.org/atomic-desktops/silverblue/), but it doesn't really matter.
 
 #### Zirconium
 
