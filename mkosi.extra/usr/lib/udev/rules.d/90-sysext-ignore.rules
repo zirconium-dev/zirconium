@@ -1,0 +1,5 @@
+// Ignore sysexts, do not automount or show in nautilus
+SUBSYSTEM=="block", KERNEL=="loop*", ATTRS{loop/backing_file}=="/var/lib/extensions/*", ENV{UDISKS_IGNORE}="1"
+SUBSYSTEM=="block", KERNEL=="loop*", ATTRS{loop/backing_file}=="/lib/extensions/*", ENV{UDISKS_IGNORE}="1"
+SUBSYSTEM=="block", KERNEL=="loop*", ATTRS{loop/backing_file}=="/run/extensions/*", ENV{UDISKS_IGNORE}="1"
+SUBSYSTEM=="block", KERNEL=="loop*", ATTRS{loop/backing_file}=="/extensions/*", ENV{UDISKS_IGNORE}="1"
